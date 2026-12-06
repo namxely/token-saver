@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "token-saver",
+  "displayName": "Token Saver",
+  "version": "1.0.0",
+  "description": "Cut coding-agent token usage without losing code quality: RTK CLI compression, minimal-code Ponytail workflow, and automatic local Graphify knowledge graph.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Run /token-saver to check or initialize token saving for this workspace",
+    "Show my RTK token savings with rtk gain",
+    "Review my latest changes with /ponytail-review"
+  ],
+  "author": {
+    "name": "namxely",
+    "url": "https://github.com/namxely"
+  },
+  "homepage": "https://github.com/namxely/token-saver",
+  "repository": "https://github.com/namxely/token-saver",
+  "license": "Apache-2.0",
+  "keywords": [
+    "token-saving",
+    "productivity",
+    "code-graph",
+    "rtk",
+    "ponytail",
+    "graphify"
+  ]
+}

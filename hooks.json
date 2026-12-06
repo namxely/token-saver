@@ -1,0 +1,11 @@
+{
+  "token-saver-auto-graph": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "./scripts/auto-graph.exe",
+        "timeout": 30
+      }
+    ]
+  }
+}
