@@ -30,6 +30,7 @@ if (-not (Test-Path $graphifyExe)) {
 $srcDir = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path.TrimEnd('\')
 $dstDir = (Join-Path $env:USERPROFILE ".gemini\config\plugins\token-saver").TrimEnd('\')
 if ($srcDir -ine $dstDir) {
+    if (Test-Path $dstDir) { Get-ChildItem -Path $dstDir -Force | Remove-Item -Recurse -Force }
     New-Item -ItemType Directory -Path $dstDir -Force | Out-Null
     Get-ChildItem -Path $srcDir -Force | Where-Object { $_.Name -ne ".git" } | ForEach-Object {
         Copy-Item -Path $_.FullName -Destination $dstDir -Recurse -Force
