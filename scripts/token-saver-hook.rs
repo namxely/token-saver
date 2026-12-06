@@ -503,10 +503,10 @@ fn rewrite_command(cmd: &str, rtk_available: bool) -> Option<(&'static str, Stri
 
 fn run_pre_tool_use(input: &str) -> String {
     let Some(cmd) = extract_nested_string(input, &["toolCall", "args", "CommandLine"]) else {
-        return "{}".to_string();
+        return r#"{"decision":"ask"}"#.to_string();
     };
     let Some((decision, rewritten)) = rewrite_command(&cmd, is_rtk_available()) else {
-        return "{}".to_string();
+        return r#"{"decision":"ask"}"#.to_string();
     };
     let escaped = escape_json_string(&rewritten);
     format!(
@@ -589,6 +589,22 @@ mod tests {
         assert_eq!(rewrite_command("lsof -i :8080", true), None);
         assert_eq!(rewrite_command("rtk git status", true), None);
         assert_eq!(rewrite_command("git status", false), None);
+    }
+
+    #[test]
+    fn pre_tool_use_passthrough_returns_ask_never_empty_or_allow() {
+        for cmd in ["rm -rf ./foo", "git push --force", "Get-ChildItem"] {
+            let payload = format!(
+                r#"{{"toolCall":{{"args":{{"CommandLine":"{cmd}"}}}},"hookEventName":"PreToolUse"}}"#
+            );
+            assert_eq!(run_pre_tool_use(&payload), r#"{"decision":"ask"}"#);
+        }
+        assert_eq!(run_pre_tool_use("{}"), r#"{"decision":"ask"}"#);
+        if is_rtk_available() {
+            let safe = r#"{"toolCall":{"args":{"CommandLine":"git status"}},"hookEventName":"PreToolUse"}"#;
+            let out = run_pre_tool_use(safe);
+            assert!(out.contains(r#""decision":"allow""#) && out.contains("rtk git status"));
+        }
     }
 
     #[test]

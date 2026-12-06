@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "token-saver",
   "displayName": "Token Saver",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Cut coding-agent token usage without losing code quality: RTK CLI compression, minimal-code Ponytail workflow, and automatic local Graphify knowledge graph.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

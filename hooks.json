@@ -3,7 +3,7 @@
     "PreInvocation": [
       {
         "type": "command",
-        "command": "./scripts/token-saver-hook.exe pre-invocation",
+        "command": ".\\scripts\\token-saver-hook.exe pre-invocation",
         "timeout": 30
       }
     ]
@@ -15,7 +15,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "./scripts/token-saver-hook.exe pre-tool-use",
+            "command": ".\\scripts\\token-saver-hook.exe pre-tool-use",
             "timeout": 5
           }
         ]

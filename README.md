@@ -15,13 +15,13 @@ An all-in-one, zero-quality-loss token-saving plugin for Google Antigravity comb
 
 Reproduce locally via `.\benchmarks\run-bench.ps1` (estimates tokens at `chars / 4`):
 
-| Metric | Baseline / Upstream | `token-saver` v1.1.0 | Measured Result |
+| Metric | Baseline / Upstream | `token-saver` v1.1.1 | Measured Result |
 | :--- | ---: | ---: | :--- |
 | Fixed always-on prompt (`AGENTS.md` + skills) | 6,256 chars (~1,564 tok) v1.0.0 / 4,544 chars (~1,136 tok) Ponytail | **2,289 chars (~572 tok)** | **-63.4% vs v1.0.0 / -49.6% vs Ponytail** |
 | CLI output (`git log -n 20`, `git status`, `git diff`) | 6,214 chars (~1,554 tok) | **3,855 chars (~964 tok)** | **-38% overall** (`git status`: **-83.5%**, `git log`: **-51.7%**) |
 | Codebase navigation (25 `.py` files vs Graphify `explain` + `path`) | 12,735 chars (~3,184 tok) | **648 chars (~162 tok)** | **-94.9% vs raw file reads** |
 | Rust `PreInvocation` hook latency | — | **2,120 ms** (first build) / **6 ms** (warm) | Auto-builds at >= 15 code files, 0 LLM tokens |
-| `PreToolUse` safety (`rm -rf`, `git push --force`, `npm test`) | Upstream `rtk hook` auto-allows `rm -rf` & `git push --force` | Preserves native prompt (`{}`) & rewrites `npm test` with `ask` | Safer + broader test-runner coverage |
+| `PreToolUse` safety (`rm -rf`, `git push --force`, `npm test`) | Upstream `rtk hook` auto-allows `rm -rf` & `git push --force` | Returns `{"decision":"ask"}` pass-through & rewrites `npm test` with `ask` | Safer + broader test-runner coverage |
 
 ## Prerequisites
 
